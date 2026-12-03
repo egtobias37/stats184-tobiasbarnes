@@ -1,6 +1,6 @@
 ---
-title: "Fuel Economy: A Quarto Demo"
-author: "Your Name"
+title: "Comparing Weather in Philadelphia and Los Angeles"
+author: "Emma Tobias and Maggie Barnes"
 date: today
 date-format: long
 format:
@@ -18,9 +18,8 @@ format:
 
 ## Introduction
 
-This short report looks at **highway fuel economy** in the `mpg` data that
-comes with the tidyverse. It shows the parts of a Quarto document: a header,
-text, and code chunks.
+This report looks at the difference between the temperature and precipitation of Philadelphia and LA.
+
 
 ## Data
 
@@ -30,6 +29,8 @@ text, and code chunks.
 #| message: false
 #| warning: false
 library(tidyverse)
+LA <- read_csv("KCQT.csv")
+PHL <- read_csv("data/raw/KPHL (1).cvs")
 ```
 
 Each row of `mpg` is one model of car. We use `hwy` (highway miles per gallon)
