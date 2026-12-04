@@ -29,16 +29,14 @@ This report looks at the difference between the temperature and precipitation of
 #| message: false
 #| warning: false
 library(tidyverse)
-LA <- read_csv("KCQT.csv")
-PHL <- read_csv("data/raw/KPHL (1).cvs")
+PHL_and_LA <- read.csv("data/monthly_temps.csv")
 ```
 
-Each row of `mpg` is one model of car. We use `hwy` (highway miles per gallon)
-and `displ` (engine size in liters).
+Shows the average/min/max temp and average/actual precip in phl and la on the same days.
 
 ```{r}
 #| label: glimpse
-glimpse(mpg)
+glimpse(_)
 ```
 
 ## Summary
