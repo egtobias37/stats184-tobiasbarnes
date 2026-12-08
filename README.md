@@ -86,7 +86,6 @@ bind_rows(LA = LA, PHL = PHL, .id = "City") %>%
   ggplot(aes(month, mean_precip, fill = City)) +
   geom_col(position = "dodge") + labs(x = "Month", y = "Average Precipitation (inches)", title = "Average precipitation in PHL vs LA")
 
-
 #Step 7: Make record precipitation plot
 bind_rows(LA = LA, PHL = PHL, .id = "City") %>%
   mutate(month = format(as.Date(date), "%b")) %>%
@@ -106,5 +105,12 @@ monthly_precip <- bind_rows(LA = LA, Philly = PHL, .id = "City") %>%
     monthly_total_precip = sum(actual_precipitation, na.rm = TRUE),
     .groups = "drop"
   )
+<<<<<<< HEAD
 =======
 >>>>>>> a26b8fe805084728cd302c5784c354c8c7cb9f45
+=======
+
+#Step 8: Perform a t-test to find the average annual temperature and precipitation in LA and Philly. 
+t.test(monthly_avg_temp ~ City, data = monthly_temps)
+t.test(monthly_avg_precip ~ City, data = monthly_precip)
+>>>>>>> ac0215f57966cdcdc2efa475a1a053884fb9f3f4
