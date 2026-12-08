@@ -8,7 +8,7 @@ library(dplyr)
 library(rvest)
 
 PHL <- read.csv("data/raw/KPHL (1).csv")
-LA <- read.csv("KCQT.csv")
+LA <- read.csv("date/raw/KCQT.csv")
 
 #Step 2: Make average temperature graph.
 ggplot(PHL, aes(x = actual_mean_temp)) +
@@ -30,7 +30,7 @@ ggplot(combined, aes(x = factor(date), y- actual_mean_temp, fill = City)) +
 geom_col(position = "dodge", width = 0.7) +
 labs(title = "Comparsion of Average Temperature in LA and Philly", x = "Date", y = "Average Temperature")
 
-#Step 4: Summarise the date by monthly average temperature, max temperature and min temperature.
+#Step 4: Summarize the date by monthly average temperature, max temperature and min temperature.
 monthly <- combined %>%
 mutate(date = as.Date(date), Month = month(date, label = TRUE, abbr = TRUE)) %>%
 group_by(City, Month) %>%

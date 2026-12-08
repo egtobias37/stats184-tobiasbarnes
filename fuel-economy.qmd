@@ -1,6 +1,6 @@
 ---
-title: "Fuel Economy: A Quarto Demo"
-author: "Your Name"
+title: "Comparing Weather in LA and Philly"
+author: "Emma Tobias and Maggie Barnes"
 date: today
 date-format: long
 format:
@@ -18,7 +18,7 @@ format:
 
 ## Introduction
 
-This short report looks at **highway fuel economy** in the `mpg` data that
+This short report looks at Weather in the `PHL` data that
 comes with the tidyverse. It shows the parts of a Quarto document: a header,
 text, and code chunks.
 
@@ -32,12 +32,11 @@ text, and code chunks.
 library(tidyverse)
 ```
 
-Each row of `mpg` is one model of car. We use `hwy` (highway miles per gallon)
-and `displ` (engine size in liters).
+Each row of `PHL` is one day.
 
 ```{r}
 #| label: glimpse
-glimpse(mpg)
+glimpse(PHL)
 ```
 
 ## Summary
