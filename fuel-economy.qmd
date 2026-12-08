@@ -29,27 +29,48 @@ This report looks at the difference between the temperature and precipitation of
 #| message: false
 #| warning: false
 library(tidyverse)
-PHL_and_LA <- read.csv("data/monthly_temps.csv")
+LA <- read.csv("KCQT.csv")
+PHL <- read.csv("data/raw/KPHL (1).csv")
+PHL_LA_TEMP <- read.csv("data/monthly_temps.csv")
+
 ```
 
-Shows the average/min/max temp and average/actual precip in phl and la on the same days.
+Monthly summary of actual precipitation (average, maximum, and total in inches) for Los Angeles and Philadelphia across all 12 months.
 
 ```{r}
-#| label: glimpse
-glimpse(_)
+#| label: Monthly Precipitation Table
+
+monthly_precip <- bind_rows(LA = LA, Philly = PHL, .id = "City") %>%
+  mutate(Month = factor(format(as.Date(date), "%b"), levels = month.abb)) %>%
+  group_by(City, Month) %>%
+  summarise(
+    monthly_avg_precip = mean(actual_precipitation, na.rm = TRUE),
+    monthly_max_precip = max(actual_precipitation, na.rm = TRUE),
+    monthly_min_precip = min(actual_precipitation, na.rm = TRUE),
+    monthly_total_precip = sum(actual_precipitation, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+monthly_precip
+```
+
+```{r}
+#| label: Monthly Temperature Table
+PHL_LA_TEMP
 ```
 
 ## Summary
 
 ```{r}
 #| label: cutoff
-cutoff <- 30
-n_above <- sum(mpg$hwy > cutoff)
-share_above <- mean(mpg$hwy > cutoff)
+cutoff <- .1
+n_above <- sum(monthly_precip$monthly_avg_precip > cutoff)
+share_above <- mean(monthly_precip$monthly_avg_precip > cutoff)
 ```
 
-In these data, `r n_above` of `r nrow(mpg)` models get more than `r cutoff`
-highway miles per gallon (`r round(100 * share_above, 1)`%).
+In these data, `r n_above` of `r nrow(monthly_precip)` months get more than `r cutoff`
+inches of precipitation (`r round(100 * share_above, 1)`%).
+
 
 ## A graphic
 
