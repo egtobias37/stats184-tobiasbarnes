@@ -56,7 +56,7 @@ left_join(monthly_max, by = c("City", "Month"))
 monthly_temps <- monthly_temps %>%
 left_join(mothly_min, by = c("City", "Month"))
 
-#Step 5: Make a graph for 
+#Step 5: Make a graph for Max and Min temperatures. 
 graph_table <- monthly_temps %>%
 pivot_longer(cols = c(monthly_avg_max, monthly_avg_min), names_to = "temp_type", values_to = "temperature")
 
