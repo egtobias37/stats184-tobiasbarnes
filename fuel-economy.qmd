@@ -17,9 +17,9 @@ format:
 
 
 ## Introduction
-This short report looks at Weather in the `PHL` data that
-comes with the tidyverse. It shows the parts of a Quarto document: a header,
-text, and code chunks.
+How do monthly average temperatures and precipitation in Philadelphia compare to Los Angeles? 
+
+Using daily weather records from 2014–2015 for Philadelphia (`KPHL`) and Los Angeles (`KCQT`), this report compares seasonal temperature and rainfall patterns across the two cities, testing whether Los Angeles runs warmer each month while Philadelphia sees more precipitation.
 
 
 ## Data
@@ -73,23 +73,35 @@ In these data, `r n_above` of `r nrow(monthly_precip)` months get more than `r c
 inches of precipitation (`r round(100 * share_above, 1)`%).
 
 
-## A graphic
+## Graphics
 
 ```{r}
-#| label: fig-hwy
-#| fig-cap: "Larger engines tend to get fewer highway miles per gallon."
+#| label: fig-temp-comparison
+#| fig-cap: "LA tends to have a higher avg temperature than PHL"
 #| fig-width: 6
 #| fig-height: 4
 #| warning: false
-ggplot(mpg, aes(x = displ, y = hwy)) +
-  geom_point() +
-  labs(x = "Engine displacement (liters)",
-       y = "Highway mileage (mpg)",
-       caption = "Source: mpg data frame in ggplot2")
+combined <- bind_rows(mutate(PHL, City = "Philly"), mutate(LA, City = "LA"))
+
+ggplot(combined, aes(x = actual_mean_temp, fill = City)) +
+geom_bar() +
+labs(title = "Comparsion of Average Temperature in LA and Philly", x = "Average Temperature for a Day", y = "Number of Days")
 ```
 
-@fig-hwy shows the pattern. This is a pattern in these cars, and it does not
-tell us that engine size causes the difference.
+```{r}
+#| label: fig-precip-comparison
+#| fig-cap: "PHL tends to have a higher precipitation temperature than LA"
+#| fig-width: 6
+#| fig-height: 4
+#| warning: false
+bind_rows(LA = LA, PHL = PHL, .id = "City") %>%
+  mutate(month = format(as.Date(date), "%b")) %>%
+  group_by(City, month) %>%
+  summarise(mean_precip = mean(actual_precipitation, na.rm = TRUE)) %>%
+  ggplot(aes(month, mean_precip, fill = City)) +
+  geom_col(position = "dodge") + labs(x = "Month", y = "Average Precipitation (inches)", title = "Average precipitation in PHL vs LA")
+
+```
 
 ## Reproducibility note
 
