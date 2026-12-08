@@ -17,8 +17,9 @@ format:
 
 
 ## Introduction
-
-This report looks at the difference between the temperature and precipitation of Philadelphia and LA.
+This short report looks at Weather in the `PHL` data that
+comes with the tidyverse. It shows the parts of a Quarto document: a header,
+text, and code chunks.
 
 
 ## Data
@@ -29,7 +30,7 @@ This report looks at the difference between the temperature and precipitation of
 #| message: false
 #| warning: false
 library(tidyverse)
-LA <- read.csv("KCQT.csv")
+LA <- read.csv("data/raw/KCQT.csv")
 PHL <- read.csv("data/raw/KPHL (1).csv")
 PHL_LA_TEMP <- read.csv("data/monthly_temps.csv")
 
