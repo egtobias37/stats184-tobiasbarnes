@@ -1,5 +1,9 @@
 ---
+<<<<<<< HEAD
 title: "Comparing Weather in LA and Philly"
+=======
+title: "Comparing Weather in Philadelphia and Los Angeles"
+>>>>>>> 57c0791917f6045f02f8ae98035992ee9c93ffb8
 author: "Emma Tobias and Maggie Barnes"
 date: today
 date-format: long
@@ -18,9 +22,14 @@ format:
 
 ## Introduction
 
+<<<<<<< HEAD
 This short report looks at Weather in the `PHL` data that
 comes with the tidyverse. It shows the parts of a Quarto document: a header,
 text, and code chunks.
+=======
+This report looks at the difference between the temperature and precipitation of Philadelphia and LA.
+
+>>>>>>> 57c0791917f6045f02f8ae98035992ee9c93ffb8
 
 ## Data
 
@@ -30,6 +39,7 @@ text, and code chunks.
 #| message: false
 #| warning: false
 library(tidyverse)
+<<<<<<< HEAD
 ```
 
 Each row of `PHL` is one day.
@@ -37,6 +47,16 @@ Each row of `PHL` is one day.
 ```{r}
 #| label: glimpse
 glimpse(PHL)
+=======
+PHL_and_LA <- read.csv("data/monthly_temps.csv")
+```
+
+Shows the average/min/max temp and average/actual precip in phl and la on the same days.
+
+```{r}
+#| label: glimpse
+glimpse(_)
+>>>>>>> 57c0791917f6045f02f8ae98035992ee9c93ffb8
 ```
 
 ## Summary
