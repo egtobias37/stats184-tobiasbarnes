@@ -1,3 +1,66 @@
 # stats184-tobiasbarnes
 Group Member: Emma Tobias
 Group Member: Maggie Barnes
+
+#Step 1: Get PHL and LA weather data.
+library(tidyverse)
+library(dplyr)
+library(rvest)
+
+PHL <- read.csv("data/raw/KPHL (1).csv")
+LA <- read.csv("KCQT.csv")
+
+#Step 2: Make average temperature graph.
+ggplot(PHL, aes(x = actual_mean_temp)) +
+geom_bar() +
+labs(title = "Average Temperature in Philly", x = "Average Temperature for Day", y = "Number of Days")
+
+ggplot(LA, aes(x = actual_mean_temp)) +
+geom_bar() +
+labs(title = "Average Temperature in LA", x = "Average Temperature for a Day", y = "Number of Days")
+
+#Step 3: Combined the data sets and make two graphs.
+combined <- bind_rows(mutate(PHL, City = "Philly"), mutate(LA, City = "LA"))
+
+ggplot(combined, aes(x = actual_mean_temp, fill = City)) +
+geom_bar() +
+labs(title = "Comparsion of Average Temperature in LA and Philly", x = "Average Temperature for a Day", y = "Number of Days")
+
+ggplot(combined, aes(x = factor(date), y- actual_mean_temp, fill = City)) +
+geom_col(position = "dodge", width = 0.7) +
+labs(title = "Comparsion of Average Temperature in LA and Philly", x = "Date", y = "Average Temperature")
+
+#Step 4: Summarise the date by monthly average temperature, max temperature and min temperature.
+monthly <- combined %>%
+mutate(date = as.Date(date), Month = month(date, label = TRUE, abbr = TRUE)) %>%
+group_by(City, Month) %>%
+summarise(monthly_avg_temp = mean(actual_mean_temp, na.rm = TRUE), .groups = "drop")
+
+ggplot(monthly, aes(x = Month, y = monthly_avg_temp, fill = City)) +
+geom_col(position = "dodge", width = 0.7) +
+labs(title = "Monthly Average Temperature: Philly vs LA", x = "Month", y = "Average Temperature (°F)")
+
+monthly_min <- combined %>%
+mutate(date = as.Date(date), Month = month(date, label = TRUE)) %>%
+group_by(City, Month) %>%
+summarise(monthly_avg_min = mean(actual_min_temp, na.rm = TRUE), .groups = "drop")
+
+monthly_max <- combined %>%
+mutate(date = as.Date(date), Month = month(date, label = TRUE)) %>%
+group_by(City, Month) %>%
+summarise(monthly_avg_max = mean(actual_max_temp, na.rm = TRUE), .groups = "drop")
+
+monthly_temps <- monthly %>%
+left_join(monthly_max, by = c("City", "Month"))
+
+monthly_temps <- monthly_temps %>%
+left_join(mothly_min, by = c("City", "Month"))
+
+#Step 5: Make a graph for 
+graph_table <- monthly_temps %>%
+pivot_longer(cols = c(monthly_avg_max, monthly_avg_min), names_to = "temp_type", values_to = "temperature")
+
+ggplot(graph_table, aes(x = Month, y = temperature, color = City, linetype = temp_type, group = interaction(City, temp_type))) +
+geom_line(linewidth = 1) +
+geom_point() +
+labs(title = "Comparison of Average Monthly Max and Min Temperatures in LA and Philly", x = "Month", y = "Temperature", color = "City", linetype = "Temperature Type")
