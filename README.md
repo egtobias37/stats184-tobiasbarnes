@@ -64,3 +64,21 @@ ggplot(graph_table, aes(x = Month, y = temperature, color = City, linetype = tem
 geom_line(linewidth = 1) +
 geom_point() +
 labs(title = "Comparison of Average Monthly Max and Min Temperatures in LA and Philly", x = "Month", y = "Temperature", color = "City", linetype = "Temperature Type")
+
+#Step 6: Make monthly prepication table.
+monthly_precip <- bind_rows(LA = LA, Philly = PHL, .id = "City") %>%
+  mutate(Month = factor(format(as.Date(date), "%b"), levels = month.abb)) %>%
+  group_by(City, Month) %>%
+  summarise(
+    monthly_avg_precip = mean(actual_precipitation, na.rm = TRUE),
+    monthly_max_precip = max(actual_precipitation, na.rm = TRUE),
+    monthly_min_precip = min(actual_precipitation, na.rm = TRUE),
+    monthly_total_precip = sum(actual_precipitation, na.rm = TRUE),
+    .groups = "drop"
+  )
+  
+#Step 7: Use monthly_precip to make graphs. 
+
+#Step 8: Perform a t-test to find the average annual temperature and precipitation in LA and Philly. 
+t.test(monthly_avg_temp ~ City, data = monthly_temps)
+t.test(monthly_avg_precip ~ City, data = monthly_precip)
