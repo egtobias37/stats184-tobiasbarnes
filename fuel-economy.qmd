@@ -60,13 +60,10 @@ monthly_precip
 PHL_LA_TEMP
 ```
 
-## Summary
+## Comfirmatory Analysis
 
 ```{r}
-#| label: cutoff
-cutoff <- .1
-n_above <- sum(monthly_precip$monthly_avg_precip > cutoff)
-share_above <- mean(monthly_precip$monthly_avg_precip > cutoff)
+
 ```
 
 In these data, `r n_above` of `r nrow(monthly_precip)` months get more than `r cutoff`
