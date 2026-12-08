@@ -8,7 +8,11 @@ library(dplyr)
 library(rvest)
 
 PHL <- read.csv("data/raw/KPHL (1).csv")
+<<<<<<< HEAD
 LA <- read.csv("date/raw/KCQT.csv")
+=======
+LA <- read.csv("KCQT.csv")
+>>>>>>> a26b8fe805084728cd302c5784c354c8c7cb9f45
 
 #Step 2: Make average temperature graph.
 ggplot(PHL, aes(x = actual_mean_temp)) +
@@ -30,7 +34,11 @@ ggplot(combined, aes(x = factor(date), y- actual_mean_temp, fill = City)) +
 geom_col(position = "dodge", width = 0.7) +
 labs(title = "Comparsion of Average Temperature in LA and Philly", x = "Date", y = "Average Temperature")
 
+<<<<<<< HEAD
 #Step 4: Summarize the date by monthly average temperature, max temperature and min temperature.
+=======
+#Step 4: Summarise the date by monthly average temperature, max temperature and min temperature.
+>>>>>>> a26b8fe805084728cd302c5784c354c8c7cb9f45
 monthly <- combined %>%
 mutate(date = as.Date(date), Month = month(date, label = TRUE, abbr = TRUE)) %>%
 group_by(City, Month) %>%
@@ -56,7 +64,11 @@ left_join(monthly_max, by = c("City", "Month"))
 monthly_temps <- monthly_temps %>%
 left_join(mothly_min, by = c("City", "Month"))
 
+<<<<<<< HEAD
 #Step 5: Make a graph for Max and Min temperatures. 
+=======
+#Step 5: Make a graph for 
+>>>>>>> a26b8fe805084728cd302c5784c354c8c7cb9f45
 graph_table <- monthly_temps %>%
 pivot_longer(cols = c(monthly_avg_max, monthly_avg_min), names_to = "temp_type", values_to = "temperature")
 
@@ -64,6 +76,7 @@ ggplot(graph_table, aes(x = Month, y = temperature, color = City, linetype = tem
 geom_line(linewidth = 1) +
 geom_point() +
 labs(title = "Comparison of Average Monthly Max and Min Temperatures in LA and Philly", x = "Month", y = "Temperature", color = "City", linetype = "Temperature Type")
+<<<<<<< HEAD
 
 #Step 6: Make avg precipitation plot
 bind_rows(LA = LA, PHL = PHL, .id = "City") %>%
@@ -82,7 +95,7 @@ bind_rows(LA = LA, PHL = PHL, .id = "City") %>%
   ggplot(aes(month, high_precip, fill = City)) +
   geom_col(position = "dodge") + labs(x = "Month", y = "Record Precipitation (inches)", title = "Record precipitation in PHL vs LA")
 
-#Make a summary graph to show avg/actual/min/max precipitation.
+#Make a graph to show monthly avg/actual/min/max precipitation.
 monthly_precip <- bind_rows(LA = LA, Philly = PHL, .id = "City") %>%
   mutate(Month = factor(format(as.Date(date), "%b"), levels = month.abb)) %>%
   group_by(City, Month) %>%
@@ -93,3 +106,5 @@ monthly_precip <- bind_rows(LA = LA, Philly = PHL, .id = "City") %>%
     monthly_total_precip = sum(actual_precipitation, na.rm = TRUE),
     .groups = "drop"
   )
+=======
+>>>>>>> a26b8fe805084728cd302c5784c354c8c7cb9f45
