@@ -2,10 +2,15 @@
 Group Member: Emma Tobias
 Group Member: Maggie Barnes
 
+#Question: How does monthly average temperature and precipitation compare in LA and Philly?
+
 #Step 1: Get PHL and LA weather data.
 library(tidyverse)
 library(dplyr)
 library(rvest)
+
+#PHL and LA tables came from Kaggle US Weather History data set. They are public domain and you download the csv file and upload to R.
+# https://www.kaggle.com/datasets/thedevastator/us-weather-history-12-months-of-record-setting-t?select=KPHL.csv
 
 PHL <- read.csv("data/raw/KPHL (1).csv")
 <<<<<<< HEAD
