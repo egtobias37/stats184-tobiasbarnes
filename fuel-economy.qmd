@@ -21,17 +21,35 @@ How do monthly average temperatures and precipitation in Philadelphia compare to
 
 Using daily weather records from 2014–2015 for Philadelphia (`KPHL`) and Los Angeles (`KCQT`), this report compares seasonal temperature and rainfall patterns across the two cities, testing whether Los Angeles runs warmer each month while Philadelphia sees more precipitation.
 
+## Data 
+Our data was collected from Kaggle. We used two sets for PHL and LA. The links to those are:
+   
+   PHL: https://www.kaggle.com/datasets/thedevastator/us-weather-history-12-months-of-record-setting-t?select=KPHL.csv
+   
+   LA: https://www.kaggle.com/datasets/thedevastator/us-weather-history-12-months-of-record-setting-t?select=KCQT.csv
 
-## Data
+Both datasets are in the same format. One row represents one day. There are `365` rows in both. Some important columns that we used are Mean temperature for the day and the precipitation for the day. These data are public domain and we accessed them by downloading as a .csv.
+```{r}
+#| label: glimpse
+#| include: false
+library(tidyverse)
+LA <- read.csv("data/raw/KCQT.csv")
+PHL <- read.csv("data/raw/KPHL (1).csv")
+```
+
+```{r}
+glimpse(PHL)
+glimpse(LA)
+```
+
+
+## Wrangling
 
 ```{r}
 #| label: setup
 #| echo: false
 #| message: false
 #| warning: false
-library(tidyverse)
-LA <- read.csv("data/raw/KCQT.csv")
-PHL <- read.csv("data/raw/KPHL (1).csv")
 PHL_LA_TEMP <- read.csv("data/monthly_temps.csv")
 
 ```
@@ -66,8 +84,6 @@ PHL_LA_TEMP
 
 ```
 
-In these data, `r n_above` of `r nrow(monthly_precip)` months get more than `r cutoff`
-inches of precipitation (`r round(100 * share_above, 1)`%).
 
 
 ## Graphics
