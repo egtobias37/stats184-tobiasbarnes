@@ -84,7 +84,8 @@ PHL_LA_TEMP
 Using a t-test to find the difference in annual temperature and precipitation based on the monthly averages. 
 ```{r}
 #| label: T-test
-t.test(monthly_avg_temp ~ City, data = monthly_temps)
+
+t.test(monthly_avg_temp ~ City, data = PHL_LA_TEMP)
 t.test(monthly_avg_precip ~ City, data = monthly_precip)
 ```
 
@@ -129,8 +130,8 @@ bind_rows(LA = LA, PHL = PHL, .id = "City") %>%
 #| fig-height: 4
 #| warning: false
 
-graph_table <- monthly_temps %>%
-pivot_longer(cols = c(monthly_avg_max, monthly_avg_min), names_to = "temp_type", values_to = "temperature")
+graph_table <- PHL_LA_TEMP %>%
+  pivot_longer(cols = c(monthly_avg_max,monthly_avg_min), names_to = "temp_type", values_to = "temperature")
 
 ggplot(graph_table, aes(x = Month, y = temperature, color = City, linetype = temp_type, group = interaction(City, temp_type))) +
 geom_line(linewidth = 1) +
