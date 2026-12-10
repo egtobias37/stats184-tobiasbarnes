@@ -74,18 +74,65 @@ monthly_precip <- bind_rows(LA = LA, Philly = PHL, .id = "City") %>%
 monthly_precip
 ```
 
+Monthly summary of average temperature, maximum temperature and minimum temperature. 
+
 ```{r}
 #| label: Monthly Temperature Table
-PHL_LA_TEMP
+
+combined <- bind_rows(mutate(PHL, City = "Philly"), mutate(LA, City = "LA"))
+
+monthly <- combined %>%
+mutate(date = as.Date(date), Month = month(date, label = TRUE, abbr = TRUE)) %>%
+group_by(City, Month) %>%
+summarise(monthly_avg_temp = mean(actual_mean_temp, na.rm = TRUE), .groups = "drop")
+
+monthly_min <- combined %>%
+mutate(date = as.Date(date), Month = month(date, label = TRUE)) %>%
+group_by(City, Month) %>%
+summarise(monthly_avg_min = mean(actual_min_temp, na.rm = TRUE), .groups = "drop")
+
+monthly_max <- combined %>%
+mutate(date = as.Date(date), Month = month(date, label = TRUE)) %>%
+group_by(City, Month) %>%
+summarise(monthly_avg_max = mean(actual_max_temp, na.rm = TRUE), .groups = "drop")
+
+monthly_temps <- monthly %>%
+left_join(monthly_max, by = c("City", "Month"))
+
+monthly_temps <- monthly_temps %>%
+left_join(monthly_min, by = c("City", "Month"))
+
+monthly_temps
 ```
 
-##Confirmatory Analysis
+## Exploration
+
+This is a summary table showing the standard deviation for temperature in LA and Philly. 
+```{r}
+temps_sd <- monthly_temps %>%
+  group_by(City) %>%
+  summarise(sd_avg_temp = sd(monthly_avg_temp, na.rm = TRUE), sd_max_temp = sd(monthly_avg_max, na.rm = TRUE), sd_min_temp = sd(monthly_avg_min, na.rm = TRUE))
+
+temps_sd
+```
+Both Philly and LA have a standard deviation for average monthly temperature greater than 1 so the data is spread out. Philly's standard deviation is greater than LA's so temperature in Philly is more variable. 
+
+```{r}
+sd_precip <- monthly_precip %>%
+  group_by(City) %>%
+  summarise(sd_avg_precip = sd(monthly_avg_precip, na.rm = TRUE), sd_max_precip = sd(monthly_max_precip, na.rm = TRUE), sd_total_precip = sd(monthly_total_precip, na.rm = TRUE))
+
+sd_precip
+```
+The standard deviations for average precipitation in LA and Philly are both less than one so the precipitation is not spread out. 
+
+## Confirmatory Analysis
 
 Using a t-test to find the difference in annual temperature and precipitation based on the monthly averages. 
 ```{r}
 #| label: T-test
 
-t.test(monthly_avg_temp ~ City, data = PHL_LA_TEMP)
+t.test(monthly_avg_temp ~ City, data = monthly_temps)
 t.test(monthly_avg_precip ~ City, data = monthly_precip)
 ```
 
@@ -115,7 +162,7 @@ labs(title = "Comparsion of Average Temperature in LA and Philly", x = "Average 
 #| fig-height: 4
 #| warning: false
 bind_rows(LA = LA, PHL = PHL, .id = "City") %>%
-  mutate(month = format(as.Date(date), "%b")) %>%
+  mutate(month = factor(format(as.Date(date), "%b"), levels = month.abb)) %>%
   group_by(City, month) %>%
   summarise(mean_precip = mean(actual_precipitation, na.rm = TRUE)) %>%
   ggplot(aes(month, mean_precip, fill = City)) +
@@ -133,7 +180,7 @@ bind_rows(LA = LA, PHL = PHL, .id = "City") %>%
 graph_table <- PHL_LA_TEMP %>%
   pivot_longer(cols = c(monthly_avg_max,monthly_avg_min), names_to = "temp_type", values_to = "temperature")
 
-ggplot(graph_table, aes(x = Month, y = temperature, color = City, linetype = temp_type, group = interaction(City, temp_type))) +
+ggplot(graph_table, aes(x = factor(Month, levels = month.abb), y = temperature, color = City, linetype = temp_type, group = interaction(City, temp_type))) +
 geom_line(linewidth = 1) +
 geom_point() +
 labs(title = "Comparison of Average Monthly Max and Min Temperatures in LA and Philly", x = "Month", y = "Temperature", color = "City", linetype = "Temperature Type")
@@ -141,8 +188,14 @@ labs(title = "Comparison of Average Monthly Max and Min Temperatures in LA and P
 ```
 
 ## AI Use
+We did not use AI in this report. 
 
 # Conclusion
+The graphs and standard deviation can be used to answer our first question. Temperature in Philadelphia is less consistent than temperature in LA. Figure 1 shows that Philadelphia has a greater range of temperature than LA. Figure 3 shows that Philly's temperature drops in the winter while LA's temperature stays consistent. Figure 2 shows that it drastically rains more in Philly than LA.
+
+The t-tests can be used to answer our second question. The t-test calculated the mean of the monthly average temperature and the mean of the monthly average precipitation. LA had a higher mean temperature while Philly had a higher mean precipitation. 
+
+There are two limitations with this data. The first is that the date only spans a year. To compare the average annual temperatures and precipitation it would be better to have more than one year of data. The year could have outliers like, in figure 2 June in Philly is an outlier. Another limitation is other meteorological factors like humidity, wind speed and UV index. These factors impact the weather and how it feels. If we had these factors and the average "feels like" temperature we could compare farther and show how the temperature is impacted. 
 
 ## Reproducibility note
 

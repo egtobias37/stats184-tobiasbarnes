@@ -102,3 +102,8 @@ monthly_precip <- bind_rows(LA = LA, Philly = PHL, .id = "City") %>%
 t.test(monthly_avg_temp ~ City, data = monthly_temps)
 t.test(monthly_avg_precip ~ City, data = monthly_precip)
 
+#Step 9: Find standard deviation
+temps_sd <- monthly_temps %>%
+group_by(City) %>%
+summarise(sd_avg_temp = sd(monthly_avg_temp, na.rm = TRUE), sd_max_temp = sd(monthly_avg_max, na.rm = TRUE), sd_min_temp = sd(monthly_avg_min, na.rm = TRUE))
+
