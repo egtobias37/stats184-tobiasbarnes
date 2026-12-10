@@ -2211,7 +2211,8 @@ vertical-align: -.125em;
   <ul>
   <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
   <li><a href="#data" id="toc-data" class="nav-link" data-scroll-target="#data">Data</a></li>
-  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary">Summary</a></li>
+  <li><a href="#wrangling" id="toc-wrangling" class="nav-link" data-scroll-target="#wrangling">Wrangling</a></li>
+  <li><a href="#comfirmatory-analysis" id="toc-comfirmatory-analysis" class="nav-link" data-scroll-target="#comfirmatory-analysis">Comfirmatory Analysis</a></li>
   <li><a href="#graphics" id="toc-graphics" class="nav-link" data-scroll-target="#graphics">Graphics</a></li>
   <li><a href="#reproducibility-note" id="toc-reproducibility-note" class="nav-link" data-scroll-target="#reproducibility-note">Reproducibility note</a></li>
   </ul>
@@ -2257,20 +2258,67 @@ vertical-align: -.125em;
 </section>
 <section id="data" class="level2">
 <h2 class="anchored" data-anchor-id="data">Data</h2>
+<p>Our data was collected from Kaggle. We used two sets for PHL and LA. The links to those are:</p>
+<p>PHL: https://www.kaggle.com/datasets/thedevastator/us-weather-history-12-months-of-record-setting-t?select=KPHL.csv</p>
+<p>LA: https://www.kaggle.com/datasets/thedevastator/us-weather-history-12-months-of-record-setting-t?select=KCQT.csv</p>
+<p>Both datasets are in the same format. One row represents one day. There are <code>365</code> rows in both. Some important columns that we used are Mean temperature for the day and the precipitation for the day. These data are public domain and we accessed them by downloading as a .csv.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(LA)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 365
+Columns: 14
+$ index                 &lt;int&gt; 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14…
+$ date                  &lt;chr&gt; &quot;2014-7-1&quot;, &quot;2014-7-2&quot;, &quot;2014-7-3&quot;, &quot;2014-7-4&quot;, …
+$ actual_mean_temp      &lt;int&gt; 70, 70, 72, 72, 75, 73, 77, 77, 75, 76, 73, 74, …
+$ actual_min_temp       &lt;int&gt; 63, 62, 63, 62, 64, 64, 64, 68, 67, 66, 65, 65, …
+$ actual_max_temp       &lt;int&gt; 77, 77, 81, 82, 86, 81, 89, 86, 82, 85, 80, 82, …
+$ average_min_temp      &lt;int&gt; 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 64, 64, …
+$ average_max_temp      &lt;int&gt; 82, 82, 82, 82, 82, 82, 83, 83, 83, 83, 83, 83, …
+$ record_min_temp       &lt;int&gt; 52, 51, 52, 53, 50, 51, 51, 51, 52, 55, 52, 49, …
+$ record_max_temp       &lt;int&gt; 107, 102, 100, 103, 100, 94, 96, 95, 100, 103, 9…
+$ record_min_temp_year  &lt;int&gt; 1886, 1887, 1902, 1900, 1886, 1894, 1894, 1894, …
+$ record_max_temp_year  &lt;int&gt; 1985, 1985, 1985, 1907, 1907, 1992, 1954, 1886, …
+$ actual_precipitation  &lt;dbl&gt; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, …
+$ average_precipitation &lt;dbl&gt; 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, …
+$ record_precipitation  &lt;dbl&gt; 0.09, 0.00, 0.00, 0.07, 0.02, 0.03, 0.02, 0.13, …</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(PHL)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 365
+Columns: 14
+$ index                 &lt;int&gt; 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14…
+$ date                  &lt;chr&gt; &quot;2014-7-1&quot;, &quot;2014-7-2&quot;, &quot;2014-7-3&quot;, &quot;2014-7-4&quot;, …
+$ actual_mean_temp      &lt;int&gt; 83, 86, 83, 73, 74, 75, 84, 84, 80, 81, 80, 80, …
+$ actual_min_temp       &lt;int&gt; 72, 75, 74, 68, 64, 64, 74, 72, 71, 74, 70, 70, …
+$ actual_max_temp       &lt;int&gt; 93, 96, 92, 78, 83, 86, 93, 95, 89, 87, 90, 89, …
+$ average_min_temp      &lt;int&gt; 68, 68, 68, 68, 69, 69, 69, 69, 69, 69, 69, 69, …
+$ average_max_temp      &lt;int&gt; 86, 86, 87, 87, 87, 87, 87, 87, 87, 87, 87, 87, …
+$ record_min_temp       &lt;int&gt; 52, 52, 54, 52, 55, 52, 55, 53, 53, 53, 55, 55, …
+$ record_max_temp       &lt;int&gt; 102, 103, 104, 103, 100, 102, 103, 100, 103, 104…
+$ record_min_temp_year  &lt;int&gt; 1988, 1965, 1957, 1986, 1963, 1960, 1968, 1960, …
+$ record_max_temp_year  &lt;int&gt; 1901, 1901, 1966, 1966, 1999, 2010, 2010, 1993, …
+$ actual_precipitation  &lt;dbl&gt; 0.00, 0.21, 0.09, 0.04, 0.00, 0.00, 0.00, 0.17, …
+$ average_precipitation &lt;dbl&gt; 0.13, 0.13, 0.12, 0.13, 0.13, 0.13, 0.13, 0.14, …
+$ record_precipitation  &lt;dbl&gt; 1.04, 1.73, 3.66, 2.08, 4.38, 1.36, 2.97, 2.28, …</code></pre>
+</div>
+</div>
+</section>
+<section id="wrangling" class="level2">
+<h2 class="anchored" data-anchor-id="wrangling">Wrangling</h2>
 <p>Monthly summary of actual precipitation (average, maximum, and total in inches) for Los Angeles and Philadelphia across all 12 months.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>monthly_precip <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(<span class="at">LA =</span> LA, <span class="at">Philly =</span> PHL, <span class="at">.id =</span> <span class="st">&quot;City&quot;</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Month =</span> <span class="fu">factor</span>(<span class="fu">format</span>(<span class="fu">as.Date</span>(date), <span class="st">&quot;%b&quot;</span>), <span class="at">levels =</span> month.abb)) <span class="sc">%&gt;%</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(City, Month) <span class="sc">%&gt;%</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">monthly_avg_precip =</span> <span class="fu">mean</span>(actual_precipitation, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">monthly_max_precip =</span> <span class="fu">max</span>(actual_precipitation, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">monthly_min_precip =</span> <span class="fu">min</span>(actual_precipitation, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">monthly_total_precip =</span> <span class="fu">sum</span>(actual_precipitation, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">&quot;drop&quot;</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>monthly_precip</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>monthly_precip <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(<span class="at">LA =</span> LA, <span class="at">Philly =</span> PHL, <span class="at">.id =</span> <span class="st">&quot;City&quot;</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Month =</span> <span class="fu">factor</span>(<span class="fu">format</span>(<span class="fu">as.Date</span>(date), <span class="st">&quot;%b&quot;</span>), <span class="at">levels =</span> month.abb)) <span class="sc">%&gt;%</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(City, Month) <span class="sc">%&gt;%</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">monthly_avg_precip =</span> <span class="fu">mean</span>(actual_precipitation, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">monthly_max_precip =</span> <span class="fu">max</span>(actual_precipitation, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">monthly_min_precip =</span> <span class="fu">min</span>(actual_precipitation, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">monthly_total_precip =</span> <span class="fu">sum</span>(actual_precipitation, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">&quot;drop&quot;</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>monthly_precip</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 24 × 6
    City  Month monthly_avg_precip monthly_max_precip monthly_min_precip
@@ -2290,7 +2338,7 @@ vertical-align: -.125em;
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>PHL_LA_TEMP</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>PHL_LA_TEMP</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>     City Month monthly_avg_temp monthly_avg_max monthly_avg_min
 1      LA   Jan         62.25806        72.70968        51.19355
@@ -2320,23 +2368,17 @@ vertical-align: -.125em;
 </div>
 </div>
 </section>
-<section id="summary" class="level2">
-<h2 class="anchored" data-anchor-id="summary">Summary</h2>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>cutoff <span class="ot">&lt;-</span> .<span class="dv">1</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>n_above <span class="ot">&lt;-</span> <span class="fu">sum</span>(monthly_precip<span class="sc">$</span>monthly_avg_precip <span class="sc">&gt;</span> cutoff)</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>share_above <span class="ot">&lt;-</span> <span class="fu">mean</span>(monthly_precip<span class="sc">$</span>monthly_avg_precip <span class="sc">&gt;</span> cutoff)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>In these data, 9 of 24 months get more than 0.1 inches of precipitation (37.5%).</p>
+<section id="comfirmatory-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="comfirmatory-analysis">Comfirmatory Analysis</h2>
 </section>
 <section id="graphics" class="level2">
 <h2 class="anchored" data-anchor-id="graphics">Graphics</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>combined <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(<span class="fu">mutate</span>(PHL, <span class="at">City =</span> <span class="st">&quot;Philly&quot;</span>), <span class="fu">mutate</span>(LA, <span class="at">City =</span> <span class="st">&quot;LA&quot;</span>))</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(combined, <span class="fu">aes</span>(<span class="at">x =</span> actual_mean_temp, <span class="at">fill =</span> City)) <span class="sc">+</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">geom_bar</span>() <span class="sc">+</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Comparsion of Average Temperature in LA and Philly&quot;</span>, <span class="at">x =</span> <span class="st">&quot;Average Temperature for a Day&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Number of Days&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>combined <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(<span class="fu">mutate</span>(PHL, <span class="at">City =</span> <span class="st">&quot;Philly&quot;</span>), <span class="fu">mutate</span>(LA, <span class="at">City =</span> <span class="st">&quot;LA&quot;</span>))</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(combined, <span class="fu">aes</span>(<span class="at">x =</span> actual_mean_temp, <span class="at">fill =</span> City)) <span class="sc">+</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="fu">geom_bar</span>() <span class="sc">+</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Comparsion of Average Temperature in LA and Philly&quot;</span>, <span class="at">x =</span> <span class="st">&quot;Average Temperature for a Day&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Number of Days&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-temp-comparison" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -2351,12 +2393,12 @@ Figure 1: LA tends to have a higher avg temperature than PHL
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(<span class="at">LA =</span> LA, <span class="at">PHL =</span> PHL, <span class="at">.id =</span> <span class="st">&quot;City&quot;</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">month =</span> <span class="fu">format</span>(<span class="fu">as.Date</span>(date), <span class="st">&quot;%b&quot;</span>)) <span class="sc">%&gt;%</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(City, month) <span class="sc">%&gt;%</span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">mean_precip =</span> <span class="fu">mean</span>(actual_precipitation, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)) <span class="sc">%&gt;%</span></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(month, mean_precip, <span class="at">fill =</span> City)) <span class="sc">+</span></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="st">&quot;dodge&quot;</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Month&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Average Precipitation (inches)&quot;</span>, <span class="at">title =</span> <span class="st">&quot;Average precipitation in PHL vs LA&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(<span class="at">LA =</span> LA, <span class="at">PHL =</span> PHL, <span class="at">.id =</span> <span class="st">&quot;City&quot;</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">month =</span> <span class="fu">format</span>(<span class="fu">as.Date</span>(date), <span class="st">&quot;%b&quot;</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(City, month) <span class="sc">%&gt;%</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">mean_precip =</span> <span class="fu">mean</span>(actual_precipitation, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(month, mean_precip, <span class="at">fill =</span> City)) <span class="sc">+</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="st">&quot;dodge&quot;</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Month&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Average Precipitation (inches)&quot;</span>, <span class="at">title =</span> <span class="st">&quot;Average precipitation in PHL vs LA&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-precip-comparison" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
