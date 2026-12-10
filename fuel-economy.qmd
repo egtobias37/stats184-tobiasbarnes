@@ -122,6 +122,23 @@ bind_rows(LA = LA, PHL = PHL, .id = "City") %>%
 
 ```
 
+```{r}
+#| label: fig-max-and-min-comparsion
+#| fig-cap: "LA's temperature is more constantly higher than Philly's temperature."
+#| fig-width: 6
+#| fig-height: 4
+#| warning: false
+
+graph_table <- monthly_temps %>%
+pivot_longer(cols = c(monthly_avg_max, monthly_avg_min), names_to = "temp_type", values_to = "temperature")
+
+ggplot(graph_table, aes(x = Month, y = temperature, color = City, linetype = temp_type, group = interaction(City, temp_type))) +
+geom_line(linewidth = 1) +
+geom_point() +
+labs(title = "Comparison of Average Monthly Max and Min Temperatures in LA and Philly", x = "Month", y = "Temperature", color = "City", linetype = "Temperature Type")
+
+```
+
 ## AI Use
 
 # Conclusion
