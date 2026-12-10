@@ -143,8 +143,6 @@ labs(title = "Comparison of Average Monthly Max and Min Temperatures in LA and P
 
 # Conclusion
 
-=======
->>>>>>> 81a31f7b816eb4678d72b576095eca05728d34e3
 ## Reproducibility note
 
 Everything above is produced by code in this file. To reproduce the report,
