@@ -72,6 +72,19 @@ share_above <- mean(monthly_precip$monthly_avg_precip > cutoff)
 In these data, `r n_above` of `r nrow(monthly_precip)` months get more than `r cutoff`
 inches of precipitation (`r round(100 * share_above, 1)`%).
 
+##Confirmatory Analysis
+
+Using a t-test to find the difference in annual temperature and precipitation based on the monthly averages. 
+
+```{r}
+#| label: T-test
+t.test(monthly_avg_temp ~ City, data = monthly_temps)
+t.test(monthly_avg_precip ~ City, data = monthly_precip)
+```
+
+The first t-test gives a t-score of 2.2933, because this number is positive LA's annual temperature is greater than Philly's. The p-value is 0.03908. This means the result is statistically significant because p-value<5%. The annual mean temperatures are 68.5°F for LA and 55.7°F for Philly.
+
+The second t-test gives a t-score of -4.659, because this number is negative Philly's annual precipitation is greater than LA's and there is a strong gap. The p-value is 0.0002396. This means the result is statistically signicant because p-vaule<5%. The annual mean precipitation is 0.02319873" for LA and 0.12451664" for Philly. 
 
 ## Graphics
 
@@ -102,6 +115,7 @@ bind_rows(LA = LA, PHL = PHL, .id = "City") %>%
   geom_col(position = "dodge") + labs(x = "Month", y = "Average Precipitation (inches)", title = "Average precipitation in PHL vs LA")
 
 ```
+
 
 ## Reproducibility note
 
