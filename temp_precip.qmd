@@ -187,6 +187,41 @@ labs(title = "Comparison of Average Monthly Max and Min Temperatures in LA and P
 
 ```
 
+```{r}
+#| label: fig-precip-max-min-comparison
+#| fig-cap: "Philadelphia experiences higher maximum and average monthly precipitation than Los Angeles."
+#| fig-width: 6
+#| fig-height: 4
+#| warning: false
+
+precip_graph_table <- monthly_precip %>%
+  pivot_longer(
+    cols = c(monthly_max_precip, monthly_min_precip),
+    names_to = "precip_type",
+    values_to = "precipitation"
+  )
+
+ggplot(
+  precip_graph_table,
+  aes(
+    x = factor(Month, levels = month.abb),
+    y = precipitation,
+    color = City,
+    linetype = precip_type,
+    group = interaction(City, precip_type)
+  )
+) +
+  geom_line(linewidth = 1) +
+  geom_point() +
+  labs(
+    title = "Comparison of Monthly Max and Min Precipitation in LA and Philly",
+    x = "Month",
+    y = "Precipitation (inches)",
+    color = "City",
+    linetype = "Precipitation Type"
+  )
+
+```
 ## AI Use
 We did not use AI in this report. 
 
